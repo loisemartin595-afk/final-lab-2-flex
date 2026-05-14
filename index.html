@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab Activity 1: Flexbox Alignment Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <span class="lab-badge">LAB 01</span>
+    <h1>Flexbox Alignment Practice</h1>
+    <p class="objective">
+      Objective: Practice <code>justify-content</code>, <code>align-items</code>,
+      and <code>gap</code> by aligning three boxes inside a container.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1: justify-content: space-between -->
+    <section class="demo-section">
+      <h2 class="section-title">1. justify-content: <em>space-between</em></h2>
+      <div class="flex-container space-between">
+        <div class="card card-a">A</div>
+        <div class="card card-b">B</div>
+        <div class="card card-c">C</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: justify-content: center + align-items: flex-end -->
+    <section class="demo-section">
+      <h2 class="section-title">2. justify-content: <em>center</em> &amp; align-items: <em>flex-end</em></h2>
+      <div class="flex-container center-end">
+        <div class="card card-a tall">A</div>
+        <div class="card card-b">B</div>
+        <div class="card card-c short">C</div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: flex-direction: column -->
+    <section class="demo-section">
+      <h2 class="section-title">3. flex-direction: <em>column</em></h2>
+      <div class="flex-container column-layout">
+        <div class="card card-a">A</div>
+        <div class="card card-b">B</div>
+        <div class="card card-c">C</div>
+      </div>
+    </section>
+
+    <!-- CHEAT SHEET -->
+    <section class="cheatsheet">
+      <h2 class="section-title">Quick Reference</h2>
+      <div class="cheat-grid">
+        <div class="cheat-item">
+          <code>display: flex</code>
+          <p>Activates flexbox on the container</p>
+        </div>
+        <div class="cheat-item">
+          <code>justify-content</code>
+          <p>Aligns items along the <strong>main axis</strong> (horizontal by default)</p>
+        </div>
+        <div class="cheat-item">
+          <code>align-items</code>
+          <p>Aligns items along the <strong>cross axis</strong> (vertical by default)</p>
+        </div>
+        <div class="cheat-item">
+          <code>gap</code>
+          <p>Adds uniform spacing <strong>between</strong> flex children</p>
+        </div>
+        <div class="cheat-item">
+          <code>flex-direction</code>
+          <p>Sets main axis to <strong>row</strong> (default) or <strong>column</strong></p>
+        </div>
+        <div class="cheat-item">
+          <code>flex-wrap</code>
+          <p>Allows items to <strong>wrap</strong> onto multiple lines</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

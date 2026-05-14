@@ -1,0 +1,217 @@
+/* ===================================================
+   flexbox_lab.css  —  Lab Activity 1: Flexbox
+   Theme: Dark neon / retro terminal
+=================================================== */
+
+/* ── CSS VARIABLES ── */
+:root {
+  --bg:        #0d0d0d;
+  --surface:   #141414;
+  --border:    #2a2a2a;
+  --neon-cyan:  #00ffe7;
+  --neon-pink:  #ff2d78;
+  --neon-yellow:#ffe600;
+  --text:      #e0e0e0;
+  --muted:     #777;
+  --radius:    10px;
+  --font-mono: 'Courier New', Courier, monospace;
+  --font-sans: Verdana, Geneva, sans-serif;
+}
+
+/* ── RESET ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── BASE ── */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 40px 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.page-header {
+  border-left: 4px solid var(--neon-cyan);
+  padding-left: 20px;
+  margin-bottom: 48px;
+}
+
+.lab-badge {
+  display: inline-block;
+  background: var(--neon-cyan);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  padding: 2px 10px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.page-header h1 {
+  font-size: 1.9rem;
+  font-family: var(--font-mono);
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.objective {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.objective code {
+  color: var(--neon-yellow);
+  background: #1e1e00;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+}
+
+/* ── SECTION ── */
+.demo-section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.section-title em {
+  color: var(--neon-cyan);
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════════
+   FLEXBOX CONTAINER  ← the main lesson
+═══════════════════════════════════════ */
+.flex-container {
+  display: flex;          /* activates flexbox */
+  align-items: center;    /* vertically center by default */
+  gap: 16px;              /* space between boxes */
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  min-height: 160px;
+}
+
+/* variant 1 — space-between */
+.flex-container.space-between {
+  justify-content: space-between;
+}
+
+/* variant 2 — center + align-items bottom */
+.flex-container.center-end {
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* variant 3 — column direction */
+.flex-container.column-layout {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 220px;
+}
+
+/* ── CARDS ── */
+.card {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #000;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+/* Height variants for demo 2 */
+.tall  { height: 120px; }
+.short { height: 60px;  }
+
+/* Colors */
+.card-a {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 255, 231, 0.35);
+}
+.card-b {
+  background: var(--neon-pink);
+  box-shadow: 0 0 14px rgba(255, 45, 120, 0.35);
+}
+.card-c {
+  background: var(--neon-yellow);
+  box-shadow: 0 0 14px rgba(255, 230, 0, 0.35);
+}
+
+/* ── CHEAT SHEET ── */
+.cheatsheet {
+  margin-top: 56px;
+}
+
+.cheat-grid {
+  display: flex;           /* ← flexbox used here too! */
+  flex-wrap: wrap;         /* wraps to next line if needed */
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.cheat-item {
+  flex: 1 1 240px;         /* grow, shrink, min-width */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  transition: border-color 0.2s;
+}
+
+.cheat-item:hover {
+  border-color: var(--neon-cyan);
+}
+
+.cheat-item code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--neon-cyan);
+  margin-bottom: 6px;
+}
+
+.cheat-item p {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.cheat-item strong {
+  color: var(--neon-yellow);
+  font-weight: normal;
+}
